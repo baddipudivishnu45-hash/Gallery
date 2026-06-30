@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbars for a premium editorial layout */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF5EE;
+  /* cream */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #7C5C3A;
+  /* warmBrown */
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C9A84C;
+  /* mutedGold */
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #FAF5EE;
+  overflow-x: hidden;
+}
+
+/* Custom fonts styling */
+.font-display {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.font-body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Wood texture surface styles */
+.wood-grain-overlay {
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  opacity: 0.18;
+}
+
+/* Stagger transition animations */
+.transition-all-spring {
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Slow floating animation for the box components */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-6px) rotate(0.3deg);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Brass plate metallic glint/shine animation */
+@keyframes shine {
+  0% {
+    left: -150%;
+  }
+
+  50%,
+  100% {
+    left: 150%;
+  }
+}
+
+.animate-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.35) 50%,
+      rgba(255, 255, 255, 0) 100%);
+  transform: skewX(-30deg);
+  animation: shine 7s ease-in-out infinite;
+}
+
+/* Velvet noise overlay */
+.bg-velvet {
+  background: linear-gradient(135deg, #7A1215 0%, #4D0A0C 60%, #2A0406 100%);
+  position: relative;
+}
+
+.bg-velvet::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Walnut wood finishes */
+.bg-walnut {
+  background: linear-gradient(to bottom, #53351E 0%, #3D2514 60%, #25160B 100%);
+}
+
+.bg-walnut-light {
+  background: linear-gradient(to bottom, #694328 0%, #4E301B 65%, #331E10 100%);
+}
+
+.bg-walnut-dark {
+  background: linear-gradient(to bottom, #3E2412 0%, #271609 70%, #160C04 100%);
+}
+
+/* Polished brass linear highlights */
+.bg-brass {
+  background: linear-gradient(135deg, #E5C060 0%, #D4AF37 25%, #AA7C11 50%, #D4AF37 75%, #F5D77F 100%);
+}
+
+/* Letterpress text shadow for vintage engraving */
+.text-letterpress {
+  text-shadow: 1px 1px 0.5px rgba(255, 255, 255, 0.18), -1px -1.5px 0.5px rgba(0, 0, 0, 0.85);
+}
+
+/* Handwritten font for Polaroid captions */
+.font-handwritten {
+  font-family: 'Caveat', cursive;
+}
+
+/* Scrollbar utility to hide it */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Fairy lights glow pulses */
+@keyframes light-glow-even {
+  0%, 100% {
+    opacity: 0.35;
+    filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.4)) drop-shadow(0 0 6px rgba(245, 158, 11, 0.2));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.95)) drop-shadow(0 0 16px rgba(251, 191, 36, 0.7));
+  }
+}
+
+@keyframes light-glow-odd {
+  0%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.95)) drop-shadow(0 0 16px rgba(251, 191, 36, 0.7));
+  }
+  50% {
+    opacity: 0.35;
+    filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.4)) drop-shadow(0 0 6px rgba(245, 158, 11, 0.2));
+  }
+}
+
+.animate-glow-even {
+  animation: light-glow-even 3s ease-in-out infinite;
+}
+
+.animate-glow-odd {
+  animation: light-glow-odd 3s ease-in-out infinite;
+}
+
+/* Sway animation for hanging polaroids */
+@keyframes sway {
+  0%, 100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
